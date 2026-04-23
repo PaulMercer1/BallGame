@@ -10,8 +10,8 @@ public class Game extends Canvas {
 // call this array balls
     Ball[] balls = {
             new Ball(10, 10, 10, 10, 4, 4),
-            new Ball(40, 10, 15, 15, -4, 8),
-            new Ball(200, 100, 10, 10, 1, 10)};
+            new Ball(40, 10, 15, 15, -2, 3),
+            new Ball(200, 100, 10, 10, 1, 1)};
 
     Game() {
         JFrame frame = new JFrame();
@@ -19,6 +19,8 @@ public class Game extends Canvas {
         frame.add(this);
         frame.pack();
         frame.setVisible(true);
+
+        Ball.setWorld(200, 100);
 
         Timer t = new Timer();
         TimerTask tt = new TimerTask() {

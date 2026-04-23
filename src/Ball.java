@@ -2,6 +2,13 @@ public class Ball {
     public int x, y, w, h;
     private int _dirX, _dirY;
 
+    private static int _height, _width;
+
+    public static void setWorld(int h, int w){
+        _height =h;
+        _width = w;
+    }
+
     public Ball(int x, int y, int w, int h, int dirX, int dirY) {
         this.x = x;
         this.y = y;
@@ -29,13 +36,13 @@ public class Ball {
             _dirY = -_dirY;
         }
 
-        if (x > 300 - w) {
-            x = 300 -w;
+        if (x > _width - w) {
+            x = _width -w;
             _dirX = -_dirX;
         }
 
-        if (y > 300 - h) {
-            y = 300 - h;
+        if (y > _height - h) {
+            y = _height - h;
             _dirY = -_dirY;
         }
     }
