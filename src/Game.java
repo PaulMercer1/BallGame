@@ -11,9 +11,9 @@ public class Game extends Canvas {
     // create an array of 3 balls
 // call this array balls
     Shape[] shapes = {
-            new Shape(10, 10, 10, 10, 4, 4, ShapeType.Oval),
-            new Shape(40, 100, 15, 15, -2, 3, ShapeType.ThreeDRectangle),
-            new Shape(200, 100, 10, 10, 1, 1, ShapeType.Arc)};
+            new Shape(10, 10, 10, 10, 4, 4, ShapeType.Oval, Color.BLUE),
+            new Shape(40, 100, 15, 15, -2, 3, ShapeType.ThreeDRectangle, Color.GREEN),
+            new Shape(200, 100, 10, 10, 1, 1, ShapeType.Arc, Color.RED)};
 
     Game() {
         JFrame frame = new JFrame();
@@ -54,6 +54,7 @@ public class Game extends Canvas {
         g.drawRect(0, 0, worldWidth, worldHeight);
 
         for (Shape shape : shapes) {
+            g.setColor(shape.getColor());
             switch (shape.getShapeType()) {
                 case Rectangle:
                     g.drawRect(shape.x, shape.y, shape.w, shape.h);

@@ -1,14 +1,23 @@
+import java.awt.*;
+
 public class Shape {
     private static int _worldHeight, _worldWidth;
     public int x, y, w, h;
     private int _speedX, _speedY;
-    private ShapeType _shapeType;
+    private final ShapeType _shapeType;
+    private Color _colour;
 
     public ShapeType getShapeType() {
         return _shapeType;
     }
 
-    public Shape(int x, int y, int w, int h, int speedX, int speedY, ShapeType shapeType) {
+    public Color getColor() {
+        return _colour;
+    }
+
+    public Shape(int x, int y, int w, int h,
+                 int speedX, int speedY,
+                 ShapeType shapeType, Color colour) {
         this.x = x;
         this.y = y;
         this.w = w;
@@ -16,10 +25,11 @@ public class Shape {
         _speedX = speedX;
         _speedY = speedY;
         _shapeType = shapeType;
+        _colour = colour;
     }
 
-    public Shape(int x, int y, int w, int h, ShapeType shapeType) {
-        this(x, y, w, h, 1, 1, shapeType);
+    public Shape(int x, int y, int w) {
+        this(x, y, w, w, 1, 1, ShapeType.Oval, Color.BLACK);
     }
 
     public static void setWorld(int h, int w) {
