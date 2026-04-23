@@ -12,15 +12,18 @@ public class Game extends Canvas {
             new Ball(10, 10, 10, 10, 4, 4),
             new Ball(40, 10, 15, 15, -2, 3),
             new Ball(200, 100, 10, 10, 1, 1)};
-
+    final int worldHeight = 400;
+    final int worldWidth = 400;
     Game() {
+
+
         JFrame frame = new JFrame();
         this.setSize(400, 400);
         frame.add(this);
         frame.pack();
         frame.setVisible(true);
 
-        Ball.setWorld(200, 100);
+        Ball.setWorld(worldHeight, worldWidth);
 
         Timer t = new Timer();
         TimerTask tt = new TimerTask() {
@@ -49,7 +52,7 @@ public class Game extends Canvas {
     }
 
     public void paint(Graphics g) {
-        g.drawRect(0, 0, 300, 300);
+        g.drawRect(0, 0, worldWidth, worldHeight);
 
         for (Ball ball : balls) {
             g.drawOval(ball.x, ball.y, ball.w, ball.h);
