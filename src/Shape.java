@@ -1,19 +1,25 @@
-public class Ball {
+public class Shape {
     private static int _worldHeight, _worldWidth;
     public int x, y, w, h;
     private int _speedX, _speedY;
+    private ShapeType _shapeType;
 
-    public Ball(int x, int y, int w, int h, int speedX, int speedY) {
+    public ShapeType getShapeType() {
+        return _shapeType;
+    }
+
+    public Shape(int x, int y, int w, int h, int speedX, int speedY, ShapeType shapeType) {
         this.x = x;
         this.y = y;
         this.w = w;
         this.h = h;
         _speedX = speedX;
         _speedY = speedY;
+        _shapeType = shapeType;
     }
 
-    public Ball(int x, int y, int w, int h) {
-        this(x, y, w, h, 1, 1);
+    public Shape(int x, int y, int w, int h, ShapeType shapeType) {
+        this(x, y, w, h, 1, 1, shapeType);
     }
 
     public static void setWorld(int h, int w) {

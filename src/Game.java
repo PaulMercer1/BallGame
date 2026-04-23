@@ -6,14 +6,15 @@ import java.util.Timer;
 import java.util.TimerTask;
 
 public class Game extends Canvas {
-    // create an array of 3 balls
-// call this array balls
-    Ball[] balls = {
-            new Ball(10, 10, 10, 10, 4, 4),
-            new Ball(40, 10, 15, 15, -2, 3),
-            new Ball(200, 100, 10, 10, 1, 1)};
     final int worldHeight = 400;
     final int worldWidth = 400;
+    // create an array of 3 balls
+// call this array balls
+    Shape[] shapes = {
+            new Shape(10, 10, 10, 10, 4, 4, ShapeType.Oval),
+            new Shape(40, 100, 15, 15, -2, 3, ShapeType.ThreeDRectangle),
+            new Shape(200, 100, 10, 10, 1, 1, ShapeType.Arc)};
+
     Game() {
         JFrame frame = new JFrame();
         this.setSize(400, 400);
@@ -21,7 +22,7 @@ public class Game extends Canvas {
         frame.pack();
         frame.setVisible(true);
 
-        Ball.setWorld(worldHeight, worldWidth);
+        Shape.setWorld(worldHeight, worldWidth);
 
         Timer t = new Timer();
         TimerTask tt = new TimerTask() {
@@ -43,8 +44,8 @@ public class Game extends Canvas {
     }
 
     public void draw() {
-        for (Ball ball : balls) {
-            ball.move();
+        for (Shape shape : shapes) {
+            shape.move();
         }
         this.repaint();
     }
@@ -52,8 +53,25 @@ public class Game extends Canvas {
     public void paint(Graphics g) {
         g.drawRect(0, 0, worldWidth, worldHeight);
 
-        for (Ball ball : balls) {
-            g.drawOval(ball.x, ball.y, ball.w, ball.h);
+        for (Shape shape : shapes) {
+            switch (shape.getShapeType()) {
+                case Rectangle:
+                    g.drawRect(shape.x, shape.y, shape.w, shape.h);
+                    break;
+                case ThreeDRectangle:
+                    g.draw3DRect(shape.x, shape.y, shape.w, shape.h, true);
+                    break;
+                case RoundRectangle:
+                    g.drawRoundRect(shape.x, shape.y, shape.w, shape.h, 20, 20);
+                    break;
+                case Oval:
+                    g.drawOval(shape.x, shape.y, shape.w, shape.h);
+                    break;
+                case ShapeType.Arc:
+                    g.drawArc(shape.x, shape.y, shape.w, shape.h, 45, 135);
+                    break;
+            }
         }
+
     }
 }
