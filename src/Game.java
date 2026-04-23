@@ -15,8 +15,6 @@ public class Game extends Canvas {
     final int worldHeight = 400;
     final int worldWidth = 400;
     Game() {
-
-
         JFrame frame = new JFrame();
         this.setSize(400, 400);
         frame.add(this);
