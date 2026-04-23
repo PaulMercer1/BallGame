@@ -1,0 +1,43 @@
+public class Ball {
+    public int x, y, w, h;
+    private int _dirX, _dirY;
+
+    public Ball(int x, int y, int w, int h, int dirX, int dirY) {
+        this.x = x;
+        this.y = y;
+        this.w = w;
+        this.h = h;
+        _dirX = dirX;
+        _dirY = dirY;
+    }
+
+    public Ball(int x, int y, int w, int h) {
+        this(x, y, w, h, 1, 1);
+    }
+
+    public void move() {
+        x += _dirX;
+        y += _dirY;
+
+        if (x < 0) {
+            x = 0;
+            _dirX = -_dirX;
+        }
+
+        if (y < 0) {
+            y = 0;
+            _dirY = -_dirY;
+        }
+
+        if (x > 300 - w) {
+            x = 300 -w;
+            _dirX = -_dirX;
+        }
+
+        if (y > 300 - h) {
+            y = 300 - h;
+            _dirY = -_dirY;
+        }
+    }
+}
+
