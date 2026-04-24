@@ -2,20 +2,23 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.WindowAdapter;
 import java.awt.event.WindowEvent;
+import java.util.ArrayList;
 import java.util.Timer;
 import java.util.TimerTask;
 
 public class Game extends Canvas {
     final int worldHeight = 400;
     final int worldWidth = 400;
-    // create an array of 3 balls
-// call this array balls
-    Shape[] shapes = {
-            new Shape(10, 10, 10, 10, 4, 4, ShapeType.Oval, Color.BLUE),
-            new Shape(40, 100, 15, 15, -2, 3, ShapeType.ThreeDRectangle, Color.GREEN),
-            new Shape(200, 100, 10, 10, 1, 1, ShapeType.Arc, Color.RED)};
+
+    ArrayList<Shape> shapes = new ArrayList<>();
 
     Game() {
+        shapes.add(new Shape(10, 10, 10, 10, 1, 3, ShapeType.Oval, Color.BLUE));
+        shapes.add(new Shape(5, 20, 10, 10, 4, 3, ShapeType.Rectangle, Color.RED));
+        shapes.add(new Shape(100, 200, 10, 10, 2, 3, ShapeType.ThreeDRectangle, Color.BLACK));
+        shapes.add(new Shape(10, 100, 10, 10, 2, 3, ShapeType.Arc, Color.BLUE));
+        shapes.add(new Shape(1, 1, 10, 10, 2, 2, ShapeType.RoundRectangle, Color.RED));
+
         JFrame frame = new JFrame();
         this.setSize(400, 400);
         frame.add(this);
