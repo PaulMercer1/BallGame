@@ -5,7 +5,7 @@ public class Shape {
     public int x, y, w, h;
     private int _speedX, _speedY;
     private final ShapeType _shapeType;
-    private Color _colour;
+    private final Color _colour;
 
     public ShapeType getShapeType() {
         return _shapeType;
@@ -35,6 +35,27 @@ public class Shape {
     public static void setWorld(int h, int w) {
         _worldHeight = h;
         _worldWidth = w;
+    }
+
+    public void draw(Graphics g) {
+        g.setColor(getColor());
+        switch (getShapeType()) {
+            case Rectangle:
+                g.drawRect(x, y, w, h);
+                break;
+            case ThreeDRectangle:
+                g.draw3DRect(x, y, w, h, true);
+                break;
+            case RoundRectangle:
+                g.drawRoundRect(x, y, w, h, 20, 20);
+                break;
+            case Oval:
+                g.drawOval(x, y, w, h);
+                break;
+            case ShapeType.Arc:
+                g.drawArc(x, y, w, h, 45, 135);
+                break;
+        }
     }
 
     public void move() {

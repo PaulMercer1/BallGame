@@ -54,25 +54,8 @@ public class Game extends Canvas {
         g.drawRect(0, 0, worldWidth, worldHeight);
 
         for (Shape shape : shapes) {
-            g.setColor(shape.getColor());
-            switch (shape.getShapeType()) {
-                case Rectangle:
-                    g.drawRect(shape.x, shape.y, shape.w, shape.h);
-                    break;
-                case ThreeDRectangle:
-                    g.draw3DRect(shape.x, shape.y, shape.w, shape.h, true);
-                    break;
-                case RoundRectangle:
-                    g.drawRoundRect(shape.x, shape.y, shape.w, shape.h, 20, 20);
-                    break;
-                case Oval:
-                    g.drawOval(shape.x, shape.y, shape.w, shape.h);
-                    break;
-                case ShapeType.Arc:
-                    g.drawArc(shape.x, shape.y, shape.w, shape.h, 45, 135);
-                    break;
-            }
+            shape.draw(g);
         }
-
     }
 }
+
